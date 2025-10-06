@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Cursos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <div class="logo-space">
+                    <img src="https://i.postimg.cc/xCDhZjMd/Logo-CLIMB-Site.png" alt="Logo CLIMB" style="max-width: 100%; max-height: 100%;">
+                </div>
+                <div class="header-text">
+                    <h1>Calculadora de Cursos</h1>
+                    <p>Sistema de cálculo de valores para treinamentos</p>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="calculator-card">
+                <div class="form-section">
+                    <div class="form-group">
+                        <label for="categoria">Categoria</label>
+                        <select id="categoria" class="form-select">
+                            <option value="">Selecione uma categoria</option>
+                            <option value="livres">Livres</option>
+                            <option value="capacitacao">Capacitação</option>
+                            <option value="normativos">Normativos</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="curso">Curso</label>
+                        <select id="curso" class="form-select" disabled>
+                            <option value="">Selecione primeiro uma categoria</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="idioma">Idioma</label>
+                        <select id="idioma" class="form-select">
+                            <option value="portugues">Português</option>
+                            <option value="ingles">Inglês (+30%)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="modalidade">Modalidade de Precificação</label>
+                        <select id="modalidade" class="form-select">
+                            <option value="por_hora">Por Hora</option>
+                            <option value="curso_fechado">Por Curso Fechado / Pacote</option>
+                            <option value="por_aluno">Por Aluno</option>
+                            <option value="assinatura_mensal">Por Assinatura Mensal (Catálogo)</option>
+                            <option value="customizacao">Customização Adicional (Desenho)</option>
+                            <option value="usuario_ativo">Por Usuário Ativo (Plataforma)</option>
+                            <option value="usuarios_licenciados">Por Número Total de Usuários Licenciados</option>
+                            <option value="licenca_anual">Licença Anual Fixa</option>
+                            <option value="freemium">Freemium ou Por Módulos</option>
+                            <option value="taxa_setup">Taxa de Setup / Implementação</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" id="valorHoraGroup">
+                        <label for="valorHora">Valor por Hora (R$)</label>
+                        <input type="number" id="valorHora" class="form-input" placeholder="0,00" step="0.01" min="0">
+                    </div>
+
+                    <div class="form-group hidden" id="valorCursoFechadoGroup">
+                        <label for="valorCursoFechado">Valor do Curso Fechado / Pacote (R$)</label>
+                        <input type="number" id="valorCursoFechado" class="form-input" placeholder="0,00" step="0.01" min="0">
+                    </div>
+
+                    <div class="form-group hidden" id="valorAlunoGroup">
+                        <label for="valorAluno">Valor por Aluno (R$)</label>
+                        <input type="number" id="valorAluno" class="form-input" placeholder="0,00" step="0.01" min="0">
+                        <label for="numAlunos">Número de Alunos</label>
+                        <input type="number" id="numAlunos" class="form-input" placeholder="0" min="1">
+                    </div>
+
+                    <div class="form-group hidden" id="valorAssinaturaGroup">
+                        <label for="valorAssinatura">Valor da Assinatura Mensal (R$)</label>
+                        <input type="number" id="valorAssinatura" class="form-input" placeholder="0,00" step="0.01" min="0">
+                    </div>
+
+                    <div class="form-group hidden" id="valorCustomizacaoGroup">
+                        <label for="valorCustomizacao">Valor da Customização (R$)</label>
+                        <input type="number" id="valorCustomizacao" class="form-input" placeholder="0,00" step="0.01" min="0">
+                    </div>
+
+                    <div class="form-group hidden" id="valorUsuarioAtivoGroup">
+                        <label for="valorUsuarioAtivo">Valor por Usuário Ativo (R$/mês)</label>
+                        <input type="number" id="valorUsuarioAtivo" class="form-input" placeholder="0,00" step="0.01" min="0">
+                        <label for="numUsuariosAtivos">Número de Usuários Ativos</label>
+                        <input type="number" id="numUsuariosAtivos" class="form-input" placeholder="0" min="1">
+                    </div>
+
+                    <div class="form-group hidden" id="valorUsuariosLicenciadosGroup">
+                        <label for="valorUsuariosLicenciados">Preço Base (R$)</label>
+                        <input type="number" id="valorUsuariosLicenciados" class="form-input" placeholder="0,00" step="0.01" min="0">
+                        <label for="numUsuariosLicenciados">Número Total de Usuários Licenciados</label>
+                        <input type="number" id="numUsuariosLicenciados" class="form-input" placeholder="0" min="1">
+                    </div>
+
+                    <div class="form-group hidden" id="valorLicencaAnualGroup">
+                        <label for="valorLicencaAnual">Valor da Licença Anual Fixa (R$)</label>
+                        <input type="number" id="valorLicencaAnual" class="form-input" placeholder="0,00" step="0.01" min="0">
+                    </div>
+
+                    <div class="form-group hidden" id="valorFreemiumGroup">
+                        <label for="valorModuloBasico">Valor Módulo Básico (R$)</label>
+                        <input type="number" id="valorModuloBasico" class="form-input" placeholder="0,00" step="0.01" min="0">
+                        <label for="numModulosExtras">Número de Módulos Extras</label>
+                        <input type="number" id="numModulosExtras" class="form-input" placeholder="0" min="0">
+                        <label for="valorModuloExtra">Valor por Módulo Extra (R$)</label>
+                        <input type="number" id="valorModuloExtra" class="form-input" placeholder="0,00" step="0.01" min="0">
+                    </div>
+
+                    <div class="form-group hidden" id="valorTaxaSetupGroup">
+                        <label for="valorTaxaSetup">Taxa de Setup / Implementação (R$)</label>
+                        <input type="number" id="valorTaxaSetup" class="form-input" placeholder="0,00" step="0.01" min="0">
+                    </div>
+                </div>
+
+                <div class="result-section">
+                    <div class="result-card">
+                        <h3>Valor Total do Curso</h3>
+                        <div class="valor-display" id="valorTotal">R$ 0,00</div>
+                        <div class="curso-info" id="cursoInfo">
+                            <span class="carga-horaria">Carga horária: -</span>
+                        </div>
+                        <div class="pricing-actions" id="pricingActions" style="margin-top: 1.5rem; display: none;">
+                            <button class="btn-save" id="savePrice">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                                    <polyline points="17 21 17 13 7 13 7 21"/>
+                                    <polyline points="7 3 7 8 15 8"/>
+                                </svg>
+                                Salvar Preço
+                            </button>
+                        </div>
+                        <div class="saved-prices" id="savedPrices" style="margin-top: 1.5rem;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button class="btn-primary" id="gerenciarCursos">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 5v14M5 12h14"/>
+                    </svg>
+                    Gerenciar Cursos
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Gerenciar Cursos</h2>
+                <button class="modal-close" id="modalClose">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="modal-tabs">
+                <button class="tab-btn active" data-tab="add">Adicionar Curso</button>
+                <button class="tab-btn" data-tab="edit">Editar Cursos</button>
+            </div>
+
+            <div class="modal-content">
+                <!-- Tab: Adicionar Curso -->
+                <div class="tab-content active" id="addTab">
+                    <form id="addCourseForm">
+                        <div class="form-group">
+                            <label for="newCategoria">Categoria</label>
+                            <select id="newCategoria" class="form-select" required>
+                                <option value="">Selecione uma categoria</option>
+                                <option value="livres">Livres</option>
+                                <option value="capacitacao">Capacitação</option>
+                                <option value="normativos">Normativos</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="newNome">Nome do Curso</label>
+                            <input type="text" id="newNome" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="newCargaHoraria">Carga Horária (horas)</label>
+                            <input type="number" id="newCargaHoraria" class="form-input" min="1" required>
+                        </div>
+                        <button type="submit" class="btn-primary">Adicionar Curso</button>
+                    </form>
+                </div>
+
+                <!-- Tab: Editar Cursos -->
+                <div class="tab-content" id="editTab">
+                    <div class="form-group">
+                        <label for="editCategoria">Filtrar por Categoria</label>
+                        <select id="editCategoria" class="form-select">
+                            <option value="">Todas as categorias</option>
+                            <option value="livres">Livres</option>
+                            <option value="capacitacao">Capacitação</option>
+                            <option value="normativos">Normativos</option>
+                        </select>
+                    </div>
+                    <div class="courses-list" id="coursesList">
+                        <!-- Lista de cursos será preenchida via JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
